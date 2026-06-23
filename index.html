@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Content-Security-Policy (defense-in-depth for the "no exfiltration" rule).
+
+    The five directives below are MANDATED VERBATIM by DESIGN_CONTRACT.md:
+        default-src 'self'; connect-src 'none'; img-src 'self' data:;
+        style-src 'self' 'unsafe-inline'; script-src 'self'
+    Why connect-src 'none' enforces no-exfiltration:
+        connect-src governs fetch(), XMLHttpRequest, WebSocket, EventSource and
+        navigator.sendBeacon. Setting it to 'none' means NO script in this page can
+        open a network connection to ANY origin (not even same-origin). User data
+        therefore has no egress path through the scripting APIs. This is enforced by
+        the browser, not by our own discipline.
+    NOTE on scope: this <meta> CSP governs only THIS document. The service worker runs
+        in its own context and its install-time cache.addAll() is not bound by this
+        meta policy, so precaching still works. Do NOT loosen connect-src to make the
+        SW work; it already works.
+    Hardening added beyond the contract (connect-src 'none' does NOT cover these):
+        object-src 'none'   - no plugins/embeds.
+        base-uri 'self'     - stops a <base> tag hijacking relative URLs.
+        form-action 'self'  - blocks <form action="https://evil"> exfiltration, which
+                              connect-src does NOT block (form-action has no default-src fallback).
+    For production hosting, ALSO send this policy as an HTTP response header: a <meta>
+    CSP is parsed late and is strictly weaker than a header.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="On-device bankroll-discipline tool for Dragon Tiger. Helps you lose slower and stop on time. It cannot help you win.">
+  <title>Dragon Tiger Companion</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!--
+    PERSISTENT "REALITY" BANNER.
+    Rendered statically here so it is present on every screen even before JS runs,
+    and so it can NEVER be permanently dismissed. ui/banner.js only ENHANCES it
+    (wires the "Why" panel); it never removes it. The banner copy below is the
+    verbatim string from DESIGN_CONTRACT.md.
+  -->
+  <header id="reality-banner" class="reality-banner" role="region" aria-label="Reality check">
+    <p class="reality-banner__text" id="reality-banner-text">This game can't be beaten. No bet is +EV. Optimal stake = 0%. This app helps you lose slower and stop on time — it can't help you win.</p>
+    <button type="button" class="reality-banner__more btn" id="reality-more-btn"
+            aria-expanded="false" aria-controls="reality-panel">Why this app can't help you win</button>
+  </header>
+
+  <!-- Fuller transparency panel. It is hidden by default but the BANNER above is never hidden. -->
+  <section id="reality-panel" class="reality-panel" hidden aria-labelledby="reality-panel-title">
+    <div class="reality-panel__inner">
+      <h2 id="reality-panel-title">Why this app can't help you win</h2>
+      <ul>
+        <li><strong>The game cannot be beaten.</strong> Dragon Tiger is dealt from shuffled 8-deck shoes. Past results have ZERO power to predict the next round.</li>
+        <li><strong>No bet has positive expected value.</strong> The lowest-house-edge bet (Dragon or Tiger) still loses 3.73% of every wager on average. Tie and side bets are worse.</li>
+        <li><strong>The optimal Kelly stake is 0%.</strong> Because every bet is negative-EV, the mathematically optimal amount to wager is nothing.</li>
+        <li><strong>What this app actually does:</strong> it makes you lose <em>slower</em> (flat staking on the lowest-edge bet) and helps you <em>stop on time</em> (stop-loss, win-goal, time limits, and tilt intervention). That is harm reduction, not an edge.</li>
+        <li><strong>No prediction. No signals.</strong> This app never forecasts the next outcome and never suggests a "system". Anything claiming to do so would be lying to you.</li>
+        <li><strong>Your data stays on your device.</strong> There are no network calls of any kind. Nothing is uploaded, ever.</li>
+      </ul>
+      <!-- Live lifetime numbers + Kelly truth, populated by ui/banner.js on open. -->
+      <div id="reality-dynamic" class="reality-panel__dynamic" aria-live="polite"></div>
+      <p class="reality-panel__help">If gambling is causing you harm, please reach out for support in your country (for example, the U.S. National Problem Gambling Helpline: 1-800-522-4700).</p>
+      <button type="button" class="btn" id="reality-close-btn">Close</button>
+    </div>
+  </section>
+
+  <main id="main" class="screen" tabindex="-1">
+    <!-- Screens render here. Real screens arrive in Prompts 4-7; a placeholder home screen renders now. -->
+  </main>
+
+  <noscript>
+    <p style="padding:1rem">This app requires JavaScript. It runs entirely on your device and makes no network requests.</p>
+  </noscript>
+
+  <!-- Module entry point. Must be an external file: script-src 'self' forbids inline scripts. -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

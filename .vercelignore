@@ -1,0 +1,18 @@
+# Keep dev-only authoring/test files out of the PRODUCTION deployment.
+# They remain in the GitHub repo for development; .vercelignore only affects
+# what gets uploaded to Vercel.
+
+# Dev-only Python scripts (icon generator + local no-store dev server).
+tools/
+
+# Dev-only in-browser test harness. IMPORTANT: tests/test.html deliberately ships a
+# RELAXED CSP meta (connect-src 'self') so the harness can fetch ../app.js etc. The
+# strict connect-src 'none' RESPONSE HEADER this site sends would override that and
+# break the page — so the tests are not deployed to the public site at all.
+tests/
+
+# Repo docs / build notes — not part of the running app.
+*.md
+
+# Local tooling (also gitignored; excluded here as defense-in-depth).
+.claude/

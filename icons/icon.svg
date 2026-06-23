@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dragon Tiger Companion">
+  <rect width="512" height="512" fill="#0f1115"/>
+  <defs>
+    <clipPath id="coin"><circle cx="256" cy="256" r="216"/></clipPath>
+  </defs>
+  <g clip-path="url(#coin)">
+    <!-- Dragon half (upper-left of the anti-diagonal) -->
+    <polygon points="0,0 512,0 0,512" fill="#ff5a4d"/>
+    <!-- Tiger half (lower-right) -->
+    <polygon points="512,0 512,512 0,512" fill="#ffc107"/>
+    <!-- divider -->
+    <line x1="512" y1="0" x2="0" y2="512" stroke="#f4f6fb" stroke-width="14"/>
+  </g>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#3a4150" stroke-width="6"/>
+</svg>

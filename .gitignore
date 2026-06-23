@@ -1,0 +1,41 @@
+# ---- OS junk ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+ehthumbs_vista.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- OneDrive sync artifacts ----
+*.tmp
+~$*
+
+# ---- Local tooling / editor dirs ----
+.claude/
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# ---- Python (dev-only authoring scripts in tools/) ----
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Vercel local state (created by the `vercel` CLI) ----
+.vercel/
+
+# NOTE: app files are intentionally NOT ignored.
+# index.html, app.js, styles.css, service-worker.js, manifest.webmanifest,
+# lib/, ui/, icons/, and tests/ are all tracked.

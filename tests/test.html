@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    DEV-ONLY test harness. This page is NOT part of the shipped app shell.
+    Its CSP intentionally allows connect-src 'self' (NOT 'none') so the test code can
+    fetch the app's own source files (../index.html, ../app.js, etc.) to assert the
+    CSP, the Reality banner copy, and the no-cross-origin-fetch rule. It still forbids
+    ALL cross-origin connections. The shipped app (index.html) uses connect-src 'none'.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Tiger Companion — tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1115; color: #f4f6fb; margin: 0; padding: 1.5rem; }
+    h1 { font-size: 1.3rem; }
+    .summary { font-weight: 700; font-size: 1.1rem; padding: 0.6rem 0.9rem; border-radius: 8px; margin: 1rem 0; display: inline-block; }
+    .summary.ok { background: #11351d; color: #7df0a6; border: 1px solid #4ade80; }
+    .summary.fail { background: #3a1210; color: #ffb0a8; border: 1px solid #ff6b6b; }
+    .list { list-style: none; padding: 0; }
+    .list li { padding: 0.35rem 0; border-bottom: 1px solid #2a2f3a; }
+    .list li.pass .mark { color: #4ade80; }
+    .list li.fail .mark { color: #ff6b6b; }
+    .mark { font-weight: 700; }
+    .err { background: #1a1d24; color: #ffb0a8; padding: 0.5rem; border-radius: 6px; white-space: pre-wrap; overflow-x: auto; }
+    a { color: #5db0ff; }
+  </style>
+</head>
+<body>
+  <h1>Dragon Tiger Companion — test runner</h1>
+  <p>Dependency-free in-browser tests. Serve over <code>http://localhost</code> and open this page. <a href="../index.html">Back to app</a></p>
+  <div id="results">Loading…</div>
+  <!-- ?v bust forces a fresh runner fetch when the test list changes (dev harness only). -->
+  <script type="module" src="./run-tests.js?v=7"></script>
+</body>
+</html>

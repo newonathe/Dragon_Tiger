@@ -1,0 +1,349 @@
+/*
+  Dragon Tiger Companion - base styles.
+  Mobile-first, high-contrast, large tap targets (>=48px), one-handed friendly.
+  No external fonts or assets are loaded (CSP: default-src 'self'; img-src 'self' data:).
+*/
+
+:root {
+  /* High-contrast dark palette. Body text on --bg meets WCAG AA. */
+  --bg: #0f1115;
+  --surface: #1a1d24;
+  --surface-2: #242833;
+  --text: #f4f6fb;          /* ~15.8:1 on --bg */
+  --text-dim: #c3c9d6;      /* ~10:1 on --bg */
+  --border: #3a4150;
+
+  --dragon: #ff5a4d;        /* warm red */
+  --tiger: #ffc107;         /* gold */
+  --accent: #5db0ff;
+  --accent-strong: #2f9be8;
+
+  --warn-bg: #5a1410;       /* reality banner background - strong, unmissable */
+  --warn-border: #ff5a4d;
+  --warn-text: #ffe7e4;
+
+  --ok: #4ade80;
+  --bad: #ff6b6b;
+
+  --tap: 48px;              /* minimum tap target */
+  --radius: 12px;
+  --gap: 0.75rem;
+  --maxw: 560px;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accessible skip link - visible on focus only. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent-strong);
+  color: #001018;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+  border-radius: 0 0 var(--radius) 0;
+  font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- Reality banner (persistent, never permanently dismissable) ---------- */
+.reality-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-bottom: 3px solid var(--warn-border);
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.reality-banner__text {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+.reality-banner__more {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--warn-text);
+  border: 2px solid var(--warn-border);
+  text-decoration: underline;
+}
+
+/* ---------- Reality panel (the "Why" expansion; closing it never hides the banner) ---------- */
+.reality-panel {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem;
+}
+.reality-panel[hidden] { display: none; }
+.reality-panel__inner { max-width: var(--maxw); margin: 0 auto; }
+.reality-panel h2 { margin-top: 0; font-size: 1.2rem; }
+.reality-panel ul { padding-left: 1.1rem; }
+.reality-panel li { margin-bottom: 0.6rem; }
+.reality-panel__help {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent-strong);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  color: var(--text-dim);
+}
+
+/* ---------- Layout ---------- */
+.screen {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+h1 { font-size: 1.5rem; line-height: 1.2; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: var(--gap);
+}
+
+.muted { color: var(--text-dim); }
+.dragon-text { color: var(--dragon); }
+.tiger-text { color: var(--tiger); }
+
+/* ---------- Buttons: every tappable control is at least 48x48 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;       /* removes 300ms tap delay */
+}
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn--primary {
+  background: var(--accent-strong);
+  color: #001018;
+  border-color: var(--accent-strong);
+}
+.btn--block { display: flex; width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Status pills ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+.status--ok { color: var(--ok); border-color: var(--ok); }
+.status--off { color: var(--text-dim); }
+
+/* ---------- New Session form ---------- */
+.setup-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; border: 0; }
+.field legend { padding: 0; font-weight: 700; }
+.field label { font-weight: 700; }
+.field input {
+  min-height: var(--tap);
+  font-size: 1.1rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+.field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field__msg { margin: 0; font-size: 0.85rem; min-height: 1em; }
+.field__hint { color: var(--text-dim); }
+.field__error { color: var(--bad); font-weight: 700; }
+
+.toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.toggle { flex: 1 1 30%; }
+.toggle[aria-pressed="true"] {
+  background: var(--accent-strong);
+  color: #001018;
+  border-color: var(--accent-strong);
+}
+
+.preview { background: var(--surface-2); }
+.preview__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.preview__row:last-child { border-bottom: 0; }
+.preview__k { color: var(--text-dim); }
+.preview__v { font-weight: 700; text-align: right; }
+
+.form-msg { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-msg__error {
+  margin: 0; padding: 0.6rem 0.75rem; border-radius: var(--radius);
+  background: #3a1210; color: #ffb0a8; border: 1px solid var(--bad); font-weight: 700;
+}
+.form-msg__warn {
+  margin: 0; padding: 0.6rem 0.75rem; border-radius: var(--radius);
+  background: #3a2c10; color: #ffe7a8; border: 1px solid var(--tiger);
+}
+
+/* ---------- Live session screen ---------- */
+.live-hero { background: var(--surface-2); border-color: var(--accent-strong); }
+.live-hero__big { margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.live-hero__why { margin: 0; font-size: 0.9rem; }
+.live-hero__fee {
+  margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; border-radius: var(--radius);
+  background: #3a2c10; color: #ffe7a8; border: 1px solid var(--tiger); font-weight: 700;
+}
+
+.bet-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.75rem 0 0.25rem; }
+.bet-toggle__label { font-weight: 700; color: var(--text-dim); margin-right: 0.25rem; }
+.bet-toggle__btn { flex: 1 1 22%; padding: 0.4rem 0.5rem; font-size: 0.95rem; }
+
+.result-heading { font-size: 1rem; margin: 0.75rem 0 0.4rem; color: var(--text-dim); }
+.result-buttons { display: flex; gap: 0.6rem; }
+.result-btn {
+  flex: 1 1 0;
+  min-height: 72px;                 /* large target for the speed-critical tap */
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.result-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.result-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.result-btn--dragon { border-color: var(--dragon); }
+.result-btn--tiger { border-color: var(--tiger); }
+.result-btn.tapped { background: var(--accent-strong); color: #001018; }
+
+.stake-field { margin: 0.5rem 0 0; flex-direction: row; align-items: center; gap: 0.6rem; }
+.stake-field label { margin: 0; white-space: nowrap; }
+.stake-field input { flex: 1 1 auto; max-width: 8rem; }
+
+.cooloff { margin: 0.4rem 0 0; color: var(--tiger); font-weight: 700; min-height: 0; }
+
+/* Tilt intervention modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal {
+  background: var(--surface); border: 2px solid var(--warn-border);
+  border-radius: var(--radius); padding: 1.25rem; max-width: var(--maxw); width: 100%;
+}
+.modal h2 { margin-top: 0; }
+.modal .btn { width: 100%; margin-top: 0.5rem; }
+
+/* Full-screen lock view */
+.lock-view { border-color: var(--bad); }
+.lock-view__title { color: var(--bad); margin-top: 0; }
+.lock-view__msg { font-size: 1.2rem; font-weight: 800; }
+.lock-view .btn { margin-top: 0.6rem; }
+
+.reality-panel__dynamic { margin: 0.5rem 0 1rem; }
+.reality-panel__dynamic h3 { margin: 0.5rem 0; font-size: 1.05rem; }
+.reality-kelly { font-weight: 700; }
+
+.last-result { margin: 0.5rem 0 0; font-weight: 700; min-height: 1.2em; }
+.live-error { margin: 0.25rem 0 0; color: var(--bad); font-weight: 700; min-height: 0; }
+.readouts { margin-top: 0.75rem; }
+.dev-meter { font-size: 0.8rem; }
+
+/* ---------- Dashboard / stats ---------- */
+.pnl-chart { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); display: block; }
+.chart-legend { font-size: 0.8rem; margin: 0.4rem 0; }
+.dash-honest { margin: 0.4rem 0 0; }
+.session-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.session-row { width: 100%; text-align: left; font-weight: 600; font-size: 0.9rem; justify-content: flex-start; }
+.confirm-wrap { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.confirm-wrap[hidden] { display: none; }
+
+/* ---------- Roads (READ-ONLY history) ---------- */
+.roads { margin-top: 0.75rem; }
+.roads-caption {
+  margin: 0 0 0.5rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); font-weight: 800;
+  background: var(--warn-bg); color: var(--warn-text); border: 2px solid var(--warn-border);
+}
+.roads-grid {
+  display: grid; grid-template-rows: repeat(6, 1.6rem); grid-auto-flow: column; grid-auto-columns: 1.6rem;
+  gap: 2px; overflow-x: auto; padding-bottom: 0.25rem;
+}
+.road-cell {
+  width: 1.6rem; height: 1.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; color: #001018;
+}
+.road-cell--dragon { background: var(--dragon); }
+.road-cell--tiger { background: var(--tiger); }
+.road-cell--tie { background: var(--text-dim); color: #001018; }
+
+/* Respect reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Light mode fallback (the app is dark-first but stays readable if forced light). */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --text: #11151c;
+    --text-dim: #3c4658;
+    --border: #c7cedb;
+    --warn-bg: #b3261e;
+    --warn-text: #ffffff;
+    /* Semantic status colors need darker variants to stay AA-legible on the
+       light --surface-2 (#eef1f7). #137a3a = 4.79:1, #b3261e = 5.78:1. */
+    --ok: #137a3a;
+    --bad: #b3261e;
+  }
+}
